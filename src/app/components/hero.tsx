@@ -43,12 +43,13 @@ export function Hero({ language, playClickSound }: HeroProps) {
       introText:
         'Computer Science student specializing in Programming & Algorithms, with hands-on commercial experience building business applications at De Heus.',
       loadedModules: 'CORE_STACK:',
-      exportFile: 'Export CV.pdf',
-      generating: '> generating CV.pdf',
-      readyLine: '> CV.pdf ready to download',
+      exportFile: 'Export CV_EN.html',
+      cvUrl: 'https://www.dropbox.com/scl/fi/5db8zb168lqe6v56qe51n/Katarzyna_Stanczyk_CV_EN.html?rlkey=mlre4trmf17gufylwv11zs74n&st=zzcju16f&dl=1',
+      generating: '> preparing CV_EN.html',
+      readyLine: '> CV_EN.html ready to download',
       ready: 'Ready',
       building: 'Building',
-      latestVersion: 'External PDF · Dropbox',
+      latestVersion: 'English CV · HTML · Dropbox',
       downloadCv: 'Download CV',
       preparingCv: 'Preparing CV',
       viewProjects: 'View Projects',
@@ -78,12 +79,13 @@ export function Hero({ language, playClickSound }: HeroProps) {
       introText:
         'Studiuję informatykę na Uniwersytecie Łódzkim (specjalizacja Programowanie i Algorytmy). Mam doświadczenie komercyjne zdobyte przy tworzeniu aplikacji biznesowych w De Heus.',
       loadedModules: 'CORE_STACK:',
-      exportFile: 'Eksportuj CV.pdf',
-      generating: '> generowanie CV.pdf',
-      readyLine: '> CV.pdf gotowe do pobrania',
+      exportFile: 'Eksportuj CV_PL.html',
+      cvUrl: 'https://www.dropbox.com/scl/fi/8u2rr9ptibmkny4e9ewc2/Katarzyna_Stanczyk_CV_PL.html?rlkey=lf12f91mf82hn18zue5374lu6&st=9qkyloxq&dl=1',
+      generating: '> przygotowywanie CV_PL.html',
+      readyLine: '> CV_PL.html gotowe do pobrania',
       ready: 'Gotowe',
       building: 'Tworzenie',
-      latestVersion: 'Zewnętrzny plik PDF · Dropbox',
+      latestVersion: 'Polskie CV · HTML · Dropbox',
       downloadCv: 'Pobierz CV',
       preparingCv: 'Przygotowywanie CV',
       viewProjects: 'Zobacz Projekty',
@@ -154,7 +156,7 @@ export function Hero({ language, playClickSound }: HeroProps) {
       await typeLine(ui.generating, 35);
       if (cancelled) return;
 
-      // Symulowany postęp eksportu pliku PDF.
+      // Symulowany postęp przygotowania pliku HTML.
       for (let progress = 5; progress <= 100; progress += 5) {
         if (cancelled) return;
         setExportProgress(progress);
@@ -178,8 +180,7 @@ export function Hero({ language, playClickSound }: HeroProps) {
   const handleDownloadCV = () => {
     if (!isCvReady) return;
     playClickSound();
-    window.location.href =
-      'https://www.dropbox.com/scl/fi/rqdd6ri8rnd9skg817k7t/CV_Katarzyna_Sta-czyk.pdf?rlkey=t3ijlht0qwzggpnz64owcvpw7&st=3365deps&dl=1';
+    window.location.href = ui.cvUrl;
   };
 
   const handleViewProjects = () => {
