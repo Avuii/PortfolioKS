@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katarzyna Stańczyk | .NET Developer | EN</title>
+<style>
+/* PORTFOLIO CV | Edit these variables to personalize the palette and fonts.
+   Screen and print palettes are independent. Print is always light. */
+:root {
+  --accent: #70adfa; --accent-secondary: #b69af7; --green: #67c477;
+  --canvas: #0e1218; --paper: #161c24; --panel: #1b222c; --chrome: #202630;
+  --ink: #e6edf5; --muted: #a4afbd; --line: #35404e; --chip-bg: #1d2c40;
+  --chip-border: #42638b; --chip-ink: #b6d6ff;
+  --font: 'Segoe UI', Arial, sans-serif;
+  --mono: 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+  --print-accent: #245c9e; --print-secondary: #6947a5; --print-green: #28774a;
+  --print-font: Arial, 'Segoe UI', sans-serif;
+  --section-gap: 22px; --entry-gap: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background-color: var(--canvas); color: var(--ink); font: 14px/1.53 var(--font); }
+a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.resume { width: min(1050px, calc(100% - 48px)); margin: 0 auto 32px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); overflow-wrap: break-word; }
+.toolbar { width: min(1050px, calc(100% - 48px)); margin: 24px auto 12px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.toolbar-title { color:var(--muted); font:12px var(--mono); }
+.actions { display:flex; gap:8px; }
+.actions button { display:flex; align-items:center; gap:7px; color:var(--ink); border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:8px 12px; font-size:12px; }
+.actions .print { background:var(--accent); color:#101a28; border-color:var(--accent); font-weight:700; }
+.window-bar { display:flex; align-items:center; gap:12px; padding:11px 22px; border-bottom:1px solid var(--line); background:var(--chrome); border-radius:11px 11px 0 0; }
+.dots { display:flex; gap:5px; }
+.dots i { width:9px; height:9px; border-radius:50%; background:#ff605c; }
+.dots i:nth-child(2) { background:#ffbd44; } .dots i:nth-child(3) { background:#32c951; }
+.filename { color:var(--muted); font:12px var(--mono); }
+.lang { margin-left:auto; color:var(--accent); font:600 11px var(--mono); }
+.sheet { padding:28px 32px 22px; }
+header { padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+.kicker { font:600 12px/1.2 var(--mono); color:var(--green); margin:0 0 9px; letter-spacing:.03em; }
+h1 { margin:0 0 5px; font-size:42px; line-height:1.08; letter-spacing:-.04em; font-weight:750; color:var(--ink); }
+.role { margin:0 0 15px; color:var(--accent); font:600 15px/1.3 var(--mono); }
+.contact { display:flex; flex-wrap:wrap; gap:7px 18px; margin:4px 0 0; color:var(--muted); font-size:12px; }
+.contact-item { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+.contact-icon { width:15px; height:15px; flex:none; color:var(--accent); }
+.columns { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(0,1fr); gap:28px; align-items:start; }
+.primary,.sidebar { min-width:0; }
+.sidebar { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:17px 19px; font-size:13px; }
+section { margin:0 0 var(--section-gap); }
+section:last-child { margin-bottom:0; }
+h2 { display:flex; gap:8px; align-items:center; margin:0 0 11px; padding-bottom:7px; border-bottom:1px solid var(--line); font:700 15px/1.25 var(--font); letter-spacing:.015em; color:var(--ink); break-after:avoid; }
+.section-icon { width:17px; height:17px; flex:none; color:var(--accent-secondary); }
+h3 { font-size:15px; line-height:1.28; margin:0; font-weight:700; }
+p { margin:0 0 5px; } p:last-child { margin-bottom:0; }
+.entry { margin:0 0 var(--entry-gap); break-inside:avoid; } .entry:last-child { margin-bottom:0; }
+.entry-head { display:flex; justify-content:space-between; align-items:baseline; gap:7px; flex-wrap:wrap; }
+.date { color:var(--muted); font:11px/1.4 var(--mono); white-space:nowrap; }
+.organization { color:var(--accent); font-weight:600; margin:3px 0 7px; }
+.work-mode { color:var(--muted); font-weight:400; font-size:.88em; }
+ul { margin:4px 0 0; padding-left:17px; } li { padding-left:1px; margin:0 0 4px; } li::marker { color:var(--accent); }
+.project { break-inside:avoid; margin-bottom:var(--entry-gap); padding-left:11px; border-left:2px solid var(--line); }
+.project:last-child { margin-bottom:0; }
+.project h3 { display:inline; color:var(--accent); }
+.project-description { display:inline; }
+.project .stack { margin:5px 0 0; }
+.chips { display:flex; gap:4px 5px; flex-wrap:wrap; align-items:center; }
+.chip { display:inline-block; white-space:nowrap; border:1px solid var(--chip-border); border-radius:4px; color:var(--chip-ink); background:var(--chip-bg); font:11px/1.35 var(--mono); padding:2px 6px; }
+.skill-group { margin:0 0 9px; } .skill-group:last-child { margin-bottom:0; }
+.skill-group strong { display:block; font-size:12px; margin-bottom:4px; }
+.detail { margin:0 0 7px; } .detail:last-child { margin-bottom:0; }
+.sidebar .entry-head { display:block; } .sidebar .date { display:block; margin:3px 0 5px; }
+.sidebar h3 { font-size:14px; }
+.sidebar .meta { color:var(--muted); }
+.languages p { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding-bottom:3px; }
+.languages p:last-child { border-bottom:0; padding-bottom:0; }
+footer { margin-top:20px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; line-height:1.35; }
+/* Alternate on-screen light theme. */
+:root[data-theme='light'] { color-scheme:light; --canvas:#eef2f8; --paper:#fff; --panel:#f4f7fc; --chrome:#edf1f7; --ink:#192438; --muted:#4b596a; --line:#d5dce7; --accent:#245c9e; --accent-secondary:#6947a5; --green:#28774a; --chip-bg:#eef4fc; --chip-border:#c0d0e7; --chip-ink:#254e80; }
+:root[data-theme='light'] .actions .print { color:white; }
+@media screen {
+  body { background-image:linear-gradient(to right,#8494ad0c 1px,transparent 1px),linear-gradient(to bottom,#8494ad0c 1px,transparent 1px); background-size:32px 32px; }
+  :root:not([data-theme='light']) h1 { background:linear-gradient(100deg,var(--accent) 10%,var(--accent-secondary) 70%); background-clip:text; -webkit-background-clip:text; color:transparent; width:fit-content; }
+}
+@media screen and (max-width:760px) {
+  .resume,.toolbar { width:calc(100% - 24px); } .sheet { padding:22px 18px; } .columns { grid-template-columns:1fr; gap:24px; } .toolbar-title { display:none; } .toolbar { justify-content:flex-end; } h1 { font-size:33px; } .role { font-size:13px; } .window-bar { padding:10px 14px; } .filename { font-size:10px; } .contact { gap:6px 12px; } .contact-item { max-width:100%; } .sidebar { padding:16px; }
+}
+/* A4 | Actual selectable text. No clipping / fixed-height containers. */
+@page { size:A4 portrait; margin:0; }
+@media print {
+  :root, :root[data-theme='light'] { color-scheme:light; --canvas:#fff; --paper:#fff; --panel:#f5f7fb; --chrome:#f0f3f8; --ink:#182333; --muted:#435166; --line:#d1d9e5; --accent:var(--print-accent); --accent-secondary:var(--print-secondary); --green:var(--print-green); --chip-bg:#f0f4fa; --chip-border:#c5d2e3; --chip-ink:#264b78; --section-gap:7pt; --entry-gap:5pt; }
+  html,body { margin:0; padding:0; width:210mm; background:#fff; font:9.6pt/1.26 var(--print-font); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .toolbar { display:none!important; }
+  .resume { width:210mm; margin:0; padding:7mm 10mm 7mm; border:0; border-radius:0; background:#fff; }
+  .window-bar { padding:4pt 7pt; gap:7pt; border:1px solid var(--line); border-radius:4pt 4pt 0 0; }
+  .dots { gap:3pt; } .dots i { width:5pt; height:5pt; } .filename,.lang { font-size:7.5pt; }
+  .sheet { padding:7pt 0 0; }
+  header { padding-bottom:6pt; margin-bottom:8pt; }
+  .kicker { font-size:8pt; margin-bottom:3pt; }
+  h1 { font-size:26pt; margin-bottom:3pt; color:var(--ink); }
+  .role { font-size:10.1pt; margin-bottom:5pt; }
+  .contact { font-size:8.4pt; gap:3pt 9pt; margin-top:2pt; }
+  .contact-item { gap:3pt; }
+  .contact-icon { width:10pt; height:10pt; }
+  .columns { grid-template-columns:minmax(0,1fr) 66mm; gap:5mm; align-items:stretch; }
+  .sidebar { border-radius:4pt; padding:7pt 8pt; font:9pt/1.24 var(--print-font); }
+  h2 { gap:4pt; font-size:10.5pt; padding-bottom:3pt; margin-bottom:4.5pt; }
+  .sidebar h2 { font-size:9.9pt; }
+  .section-icon { width:10.5pt; height:10.5pt; }
+  h3,.sidebar h3 { font-size:10pt; }
+  .entry-head { gap:4pt; flex-wrap:nowrap; }
+  .date { font-size:8pt; }
+  .organization { margin:1pt 0 3pt; }
+  p { margin-bottom:2pt; }
+  ul { padding-left:12pt; margin-top:2pt; } li { margin-bottom:2pt; }
+  .project { padding-left:5pt; border-left-width:1pt; }
+  .project .stack { margin-top:2pt; }
+  .chips { gap:2pt 2.5pt; }
+  .chip { font:8pt/1.12 var(--print-font); padding:.6pt 3pt; border:.6pt solid var(--chip-border); border-radius:2.5pt; }
+  .skill-group { margin-bottom:3.5pt; } .skill-group strong { font-size:8.7pt; margin-bottom:2pt; }
+  .detail { margin-bottom:3pt; }
+  .sidebar .date { margin:1pt 0 3pt; }
+  .languages p { padding-bottom:1pt; margin-bottom:1pt; }
+  footer { margin-top:7pt; padding-top:4pt; font-size:7.5pt; }
+  section,article { break-inside:avoid; }
+}
+</style>
+</head>
+<body><nav class="toolbar" aria-label="CV options"><span class="toolbar-title">~/portfolio/resume</span><div class="actions"><button id="theme" type="button">Light theme</button><button class="print" type="button" onclick="window.print()">Print / save PDF</button></div></nav><main class="resume"><div class="window-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="filename">~/KatarzynaStanczyk/cv.en.html</span><span class="lang">EN</span></div><div class="sheet"><header><p class="kicker">&lt;Developer /&gt;</p>
+<h1>Katarzyna Stańczyk</h1>
+<p class="role">Junior .NET Developer | Full-Stack Developer</p>
+<p class="contact"><span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Łódź, Poland</span> <span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.8-2.8 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.7 5.8 2 2 0 0 1 5.7 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2.1l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.6l2.1.4a2 2 0 0 1 1.7 1.8Z"></path></svg><a href="tel:+48796364555">+48 796 364 555</a></span> <span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m2 6 10 7L22 6"></path></svg><a href="mailto:kstanczyk.contactme@gmail.com">kstanczyk.contactme@gmail.com</a></span></p>
+<p class="contact"><span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M8 10v7M12 17v-7m0 3a3 3 0 0 1 6 0v4"></path><circle cx="8" cy="7" r=".7"></circle></svg><a href="https://www.linkedin.com/in/katarzyna-stanczykk/">linkedin.com/in/katarzyna-stanczykk</a></span> <span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.2-4S17.8-.4 15 1.6a15 15 0 0 0-7 0C5.2-.4 3.9 0 3.9 0a5.3 5.3 0 0 0-.2 4A5.7 5.7 0 0 0 2.2 8c0 5.7 3.5 6.9 6.8 7.3A3.5 3.5 0 0 0 8 18v4" transform="translate(1 1) scale(.9)"></path></svg><a href="https://github.com/Avuii">github.com/Avuii</a></span> <span class="contact-item"><svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20"></path></svg><a href="https://avuii.github.io/PortfolioKS/">avuii.github.io/PortfolioKS</a></span></p>
+</header><div class="columns"><div class="primary"><section aria-labelledby="s0" class="">
+<h2 id="s0"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h8"></path></svg>Professional Summary</h2>
+<p>Final-year Computer Science student with 10 months of commercial .NET experience. I develop business applications, REST APIs and ERP integrations, connecting backend logic with user interfaces.</p>
+</section><section aria-labelledby="s1" class="">
+<h2 id="s1"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 13h18M10 13v2h4v-2"></path></svg>Work Experience</h2>
+<article class="entry"><div class="entry-head">
+<h3>.NET Developer</h3><span class="date">10.2025 – 07.2026</span></div><p class="organization">De Heus Polska <span class="work-mode">· Internship · Hybrid</span></p>
+<ul><li>Developed and maintained C#/.NET business applications with ASP.NET Core and Blazor; built Angular UI features.</li><li>Worked with SQL Server and Entity Framework Core: queries, data models and Comarch ERP XL integrations.</li><li>ERP XL Session Manager (WPF) and Attributes Config Panel: session and attribute configuration management.</li><li>Developed Commission, SASS and KNT Attributes modules; Git, Bitbucket, Jira and code review.</li></ul>
+</article>
+<article class="entry"><div class="entry-head">
+<h3>NextGen Student Ambassador</h3><span class="date">03.2026 – 11.2026</span></div><p class="organization">Commerzbank Digital Technology Centre Poland</p>
+<ul>
+<li>Represented the company on campus, promoted IT initiatives and engaged with the student community.</li>
+</ul>
+</article>
+</section><section aria-labelledby="s3" class="">
+<h2 id="s3"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 7V5h7l2 2h9v13H3Z"></path><path d="m10 11-3 3 3 3m4-6 3 3-3 3"></path></svg>Software Projects</h2>
+<article class="project"><h3><a href="https://github.com/Avuii/TrackMyCV">TrackMyCV</a></h3> — <span class="project-description">Job-search workspace: applications, calendar, documents and optional AI-powered CV review.</span><p class="stack chips"><span class="chip">ASP.NET Core</span> <span class="chip">EF Core</span> <span class="chip">SQL Server</span> <span class="chip">React</span> <span class="chip">OpenAI API</span></p></article>
+<article class="project"><h3><strong>KSeF Manager</strong></h3> — <span class="project-description">Engineering thesis in progress: invoice and contractor management, document validation and preparation for KSeF integration.</span><p class="stack chips"><span class="chip">ASP.NET Core</span> <span class="chip">EF Core</span> <span class="chip">SQL Server</span> <span class="chip">React</span> <span class="chip">Docker</span></p></article>
+<article class="project"><h3><a href="https://github.com/Avuii/StockPriceBot">StockPriceBot</a></h3> — <span class="project-description">Price and availability monitoring, Chrome extension, scheduled jobs and live notifications.</span><p class="stack chips"><span class="chip">ASP.NET Core</span> <span class="chip">PostgreSQL</span> <span class="chip">Quartz.NET</span> <span class="chip">SignalR</span> <span class="chip">React</span></p></article>
+<article class="project"><h3><a href="https://github.com/Avuii/NearEarth">NearEarth</a></h3> — <span class="project-description">Near-Earth object dashboard with NASA NeoWs API, alerts and 3D visualization.</span><p class="stack chips"><span class="chip">ASP.NET Core</span> <span class="chip">React</span> <span class="chip">TypeScript</span> <span class="chip">Three.js</span></p></article>
+<article class="project"><h3><a href="https://github.com/Avuii/DocuMind-AI">DocuMind-AI</a></h3> — <span class="project-description">MVP in development: invoice and receipt extraction, manual review and JSON/CSV export.</span><p class="stack chips"><span class="chip">ASP.NET Core</span> <span class="chip">Angular</span> <span class="chip">Python</span> <span class="chip">FastAPI</span> <span class="chip">OCR</span></p></article>
+</section><section aria-labelledby="s8" class="">
+<h2 id="s8"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v3"></path></svg>Student Leadership</h2>
+<p class="detail"><strong>Faculty Student Council (WRSS)</strong> — co-organized Łódź IT Days, supported a hackathon and managed social media.</p>
+<p class="detail"><strong>University Student Council (URSS)</strong> — fundraising, sponsor outreach, contact database and festival logistics.</p>
+<p class="detail"><strong>University Student Electoral Commission (UKWSS)</strong> — faculty delegate, commission work in 2025/2026 (2025–2027 term).</p>
+</section></div><aside class="sidebar"><section aria-labelledby="s2" class="skills">
+<h2 id="s2"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg>Technical Skills</h2>
+<div class="skill-group"><strong>Languages &amp; backend:</strong><div class="chips"><span class="chip">C#</span> <span class="chip">.NET</span> <span class="chip">ASP.NET Core</span> <span class="chip">EF Core</span> <span class="chip">LINQ</span> <span class="chip">REST API</span> <span class="chip">SignalR</span> <span class="chip">Python</span> <span class="chip">C++</span></div></div>
+<div class="skill-group"><strong>Frontend &amp; desktop:</strong><div class="chips"><span class="chip">TypeScript</span> <span class="chip">JavaScript</span> <span class="chip">Angular</span> <span class="chip">React</span> <span class="chip">Blazor</span> <span class="chip">WPF</span> <span class="chip">HTML</span> <span class="chip">CSS</span> </div></div>
+<div class="skill-group"><strong>Databases:</strong><div class="chips"> <span class="chip">SQL Server</span> <span class="chip">PostgreSQL</span> <span class="chip">Oracle SQL</span></div></div>
+<div class="skill-group"><strong>Tools &amp; DevOps:</strong><div class="chips"><span class="chip">Git</span> <span class="chip">GitHub Actions</span> <span class="chip">Bitbucket</span> <span class="chip">Jira</span> <span class="chip">Docker</span> <span class="chip">Docker Compose</span> <span class="chip">Linux</span> </div></div>
+<div class="skill-group"><strong>Security &amp; testing:</strong><div class="chips"> <span class="chip">CSRF</span> <span class="chip">ASP.NET Core Identity</span> <span class="chip">Unit Testing</span> <span class="chip">Integration Testing</span> <span class="chip">Postman</span> <span class="chip">Authentication</span> <span class="chip">Authorization</span></div></div>
+</section><section aria-labelledby="s4" class="">
+<h2 id="s4"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c3 3 9 3 12 0v-6m4-2v8"></path></svg>Education</h2>
+<article class="entry"><div class="entry-head">
+<h3>University of Łódź</h3><span class="date">10.2023 – 03.2027 (expected)</span></div>
+<p class="meta">Computer Science (BEng), Algorithms and Programming. GPA, semesters 5–6: 4.52/5.0 (6: 4.88).</p>
+</article>
+</section><section aria-labelledby="s5" class="">
+<h2 id="s5"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"></circle><path d="m8 12-2 9 6-3 6 3-2-9"></path></svg>Honors &amp; Awards</h2>
+<p class="detail"><strong>“Młodzi w Łodzi” SUPER Scholarship 2026/2027</strong> — English Language Centre, University of Łódź; two semesters of English study.</p>
+</section><section aria-labelledby="s6" class="">
+<h2 id="s6"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8m-8 4 2 2 4-4"></path></svg>Certificates of Attendance</h2>
+<p class="detail"><strong>Warsaw IT Days 2026</strong> — attendance certificate, Academic Partners; Microsoft AI Upskilling (Mar 2026).</p>
+<p class="detail"><strong>Erasmus+ BIP EduTech Start-Up</strong> — ISPGAYA, Portugal (Mar–May 2026), 3 ECTS; CareQuest MVP.</p>
+</section><section aria-labelledby="s7" class="">
+<h2 id="s7"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-3H4Zm16 0h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-3h5Z"></path></svg>Courses &amp; Training</h2>
+<p class="detail"><strong>Relevate Engineering (.NET), nerds.family</strong> — 3rd edition, program participation (2026).</p>
+</section><section aria-labelledby="s9" class="languages">
+<h2 id="s9"><svg aria-hidden="true" class="section-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>Languages</h2>
+<p><strong>Polish:</strong><span>Native</span></p><p><strong>English:</strong><span>B2</span></p><p><strong>German:</strong><span>B2</span></p></section></aside></div><footer class="consent">I consent to the employer processing the additional personal data voluntarily provided in my CV for the purposes of the current recruitment process.</footer></div></main><script>const b=document.getElementById('theme');b.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';b.textContent=light?'Dark theme':'Light theme';});</script></body>
+</html>
